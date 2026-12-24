@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "guardrailed-mcp-cloud-ops-gateway"
+version = "0.1.0"
+description = "Scoped AWS context and human-approved operations over MCP"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "boto3>=1.40,<2.0",
+  "mcp>=2.0,<3.0",
+  "python-dotenv>=1.1,<2.0",
+]
+
+[project.scripts]
+gateway-server = "gateway.server:main"
+gateway-client = "gateway.client:main"
+gateway-operator = "gateway.operator:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

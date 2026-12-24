@@ -1,0 +1,26 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadScopedInstanceAndAlarmContext",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:DescribeInstances",
+        "ec2:DescribeInstanceStatus",
+        "cloudwatch:DescribeAlarms"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "RebootOnlyExplicitlyTaggedInstances",
+      "Effect": "Allow",
+      "Action": "ec2:RebootInstances",
+      "Resource": "arn:aws:ec2:us-east-1:123456789012:instance/i-0123456789abcdef0",
+      "Condition": {
+        "StringEquals": {
+          "aws:ResourceTag/AgentOpsApproved": "true"
+        }
+      }
+    }
+  ]
+}
